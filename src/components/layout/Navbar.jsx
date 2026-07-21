@@ -109,6 +109,20 @@ export default function Navbar({
                 <span>Admin</span>
               </button>
             )}
+
+            {!userSession?.isLoggedIn && (
+              <button
+                onClick={() => setActiveTab('login')}
+                className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                  activeTab === 'login'
+                    ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <User className="h-4 w-4" />
+                <span>Login</span>
+              </button>
+            )}
           </nav>
 
           {/* Right Action Tools & Profile */}
@@ -149,7 +163,7 @@ export default function Navbar({
               </div>
             ) : (
               <button
-                onClick={openAuthModal}
+                onClick={() => setActiveTab('login')}
                 className="flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-500/20 transition-all"
               >
                 <User className="h-4 w-4" />

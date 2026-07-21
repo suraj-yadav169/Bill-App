@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/layout/Navbar';
 import AuthModal from './components/auth/AuthModal';
+import LoginView from './components/auth/LoginView';
 import Dropzone from './components/converter/Dropzone';
 import ProcessingProgress from './components/converter/ProcessingProgress';
 import SplitPreview from './components/converter/SplitPreview';
@@ -59,6 +60,7 @@ export default function App() {
     const updated = { isLoggedIn: false, user: null };
     setUserSession(updated);
     saveUserSession(updated);
+    setActiveTab('login');
   };
 
   // Process PDF Files Pipeline
@@ -231,6 +233,14 @@ export default function App() {
         {activeTab === 'admin' && (
           <AdminPanelView
             conversions={conversions}
+          />
+        )}
+
+        {/* TAB 6: STANDALONE LOGIN PAGE */}
+        {activeTab === 'login' && (
+          <LoginView
+            onLoginSuccess={handleLoginSuccess}
+            onNavigateConverter={() => setActiveTab('converter')}
           />
         )}
 
